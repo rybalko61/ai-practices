@@ -44,7 +44,7 @@ type Practice = {
   savingText?: string;
   factorText?: string;
   status: Status;
-  video: string;
+  video: string | string[];
   author: string;
 };
 
@@ -58,7 +58,7 @@ const practices: Practice[] = [
     beforeSeconds: 18 * 60,
     afterSeconds: 50,
     batch: 10,
-    status: "testing",
+    status: "inUse",
     video: "https://sbervideo.sberbank.ru/watch/AkLNoFA437mvCJuVZMB",
     author: "Рыбалко Станислав Олегович",
   },
@@ -68,7 +68,7 @@ const practices: Practice[] = [
     type: "Пайплайн",
     task: "Как создавать и править рабочие макеты с помощью внешних инструментов",
     status: "testing",
-    video: "",
+    video: "https://sbervideo.sberbank.ru/watch/MnVpdl8kEbX9hPu6mD3",
     author: "Шевцова Анастасия Сергеевна",
   },
   {
@@ -76,17 +76,23 @@ const practices: Practice[] = [
     instrument: "Codex",
     type: "Пайплайн",
     task: "Ускорение создания сценариев для тестирования",
-    status: "idea",
-    video: "",
-    author: "Рыбалко Станислав Олегович",
+    beforeSeconds: 3 * 60 * 60,
+    afterSeconds: 20 * 60,
+    status: "inUse",
+    video: [
+      "https://sbervideo.sberbank.ru/watch/v1QE7S274ZBIhnug2WX",
+      "https://sbervideo.sberbank.ru/watch/k98npC3rlwwzcVu9GkV",
+      "https://sbervideo.sberbank.ru/watch/4PGWMF4reeVVS0u7Qmz",
+    ],
+    author: "Рыбалко Станислав Олегович, Николаев Виталий Витальевич, Асадуллин Артур Русланович",
   },
   {
     name: "Создание кликабельных прототипов",
     instrument: "GigaCode (D2C Pixso)",
     type: "Пайплайн",
     task: "Ускоряет создание сценариев для тестирования",
-    status: "idea",
-    video: "",
+    status: "testing",
+    video: "https://sbervideo.sberbank.ru/watch/MnVpdl8kEbX9hPu6mD3",
     author: "Мартынова Елизавета Сергеевна",
   },
   {
@@ -95,15 +101,19 @@ const practices: Practice[] = [
     type: "Пайплайн",
     task: "Помогает подобрать гипотезы и вопросы для тестирования",
     status: "testing",
-    video: "",
+    video: "https://sbervideo.sberbank.ru/watch/MnVpdl8kEbX9hPu6mD3",
     author: "Шевцова Анастасия Сергеевна",
   },
   {
     name: "Исследования",
-    instrument: "GigaCode",
+    instrument: "GigaCode/Codex/Claude/и др.",
     type: "Пайплайн",
     task: "Исследование рынка и UX-паттернов",
-    status: "testing",
+    beforeText: "3–4 ч",
+    afterText: "30 мин",
+    savingText: "2 ч 30 мин – 3 ч 30 мин",
+    factorText: "6–8×",
+    status: "inUse",
     video: "https://sbervideo.sberbank.ru/watch/MnVpdl8kEbX9hPu6mD3",
     author: "Шевцова Анастасия Сергеевна",
   },
@@ -124,11 +134,11 @@ const practices: Practice[] = [
     name: "Плагины Pixso с Claude Code",
     instrument: "Claude Code + Pixso",
     type: "Плагин",
-    task: "Дизайнер сам пишет внутренние плагины Pixso, раз плагины сообщества в контуре запрещены. С августа создано 13 плагинов, 3 опубликованы. Каркас и знания о Pixso открыты коллегам в pixso-plugin-base.",
-    beforeText: "15 рабочих дней разработчика на плагин",
-    afterText: "2 дня дизайнера на плагин",
-    savingText: "13 дней",
-    factorText: "7,5×",
+    task: "Дизайнер сам пишет внутренние плагины Pixso, раз плагины сообщества в контуре запрещены. С августа сделано 12 плагинов, 5 опубликованы в Центре плагинов. Каркас и знания о Pixso открыты коллегам в pixso-plugin-base.",
+    beforeText: "120 ч разработчика на плагин",
+    afterText: "15 ч на плагин в среднем (замер на пяти плагинах)",
+    savingText: "105 ч",
+    factorText: "8×",
     status: "inUse",
     video: "",
     author: "Малышева Вероника Николаевна",
@@ -176,25 +186,25 @@ const practices: Practice[] = [
     name: "Mesh-градиент",
     instrument: "Pixso",
     type: "Плагин",
-    task: "Создаёт градиент по точкам как картинку или вектор. Мастер-градиент платформы добавляется первой плиткой. На стенде работает, отдан на публикацию.",
+    task: "Создаёт градиент по точкам как картинку или вектор. Мастер-градиент платформы добавляется первой плиткой.",
     beforeText: "1 ч 30 мин на градиент",
     afterText: "2 мин на градиент",
     savingText: "1 ч 28 мин",
     factorText: "45×",
-    status: "testing",
+    status: "inUse",
     video: "",
     author: "Малышева Вероника Николаевна",
   },
   {
-    name: "Подготовка файла к задаче",
+    name: "Старт задачи",
     instrument: "Pixso + GigaCode",
     type: "Плагин",
-    task: "Создаёт новый файл задачи по .json от GigaCode: библиотеки, страницы, обложка, стикер и секции сценариев — в один щелчок.",
+    task: "Готовит файл Pixso под задачу из Jira: страницы, обложку, стикер задачи, секции сценариев и нужные библиотеки. Сведения о задаче берёт из ответа ИИ-ассистента по ссылке на задачу. Есть заготовка FinAI и универсальный шаблон для команд без своей заготовки.",
     beforeText: "1 ч на файл",
     afterText: "2 мин на файл",
     savingText: "58 мин",
     factorText: "30×",
-    status: "testing",
+    status: "inUse",
     video: "",
     author: "Малышева Вероника Николаевна",
   },
@@ -212,7 +222,7 @@ const practices: Practice[] = [
     author: "Малышева Вероника Николаевна",
   },
   {
-    name: "Поиск по библиотекам",
+    name: "Поиск по библиотекам, подключение",
     instrument: "Pixso",
     type: "Плагин",
     task: "Подключает к файлу только нужные библиотеки наборами и находит, где используется каждая.",
@@ -225,7 +235,7 @@ const practices: Practice[] = [
     author: "Малышева Вероника Николаевна",
   },
   {
-    name: "Обновление компонентов",
+    name: "Поиск по библиотекам, обновление",
     instrument: "Pixso",
     type: "Плагин",
     task: "Показывает, что в файле устарело и чем заменить; обновляет компоненты с переносом ручных правок.",
@@ -238,14 +248,14 @@ const practices: Practice[] = [
     author: "Малышева Вероника Николаевна",
   },
   {
-    name: "Проверка макета",
+    name: "AI Ready",
     instrument: "Pixso",
     type: "Плагин",
-    task: "Находит в файле цвета, тексты, эффекты, отступы и компоненты, которые не соответствуют дизайн-системе.",
-    beforeText: "2 ч на файл",
-    afterText: "5 мин на файл",
-    savingText: "1 ч 55 мин",
-    factorText: "24×",
+    task: "Проверяет, готов ли макет к вёрстке ИИ-агентом разработчика, и кладёт отчёт рядом с макетом.",
+    beforeText: "40 мин на экран",
+    afterText: "10 мин на экран",
+    savingText: "30 мин",
+    factorText: "4×",
     status: "testing",
     video: "",
     author: "Малышева Вероника Николаевна",
@@ -312,6 +322,19 @@ const practices: Practice[] = [
     savingText: "3 ч 40 мин",
     factorText: "12×",
     status: "inUse",
+    video: "",
+    author: "Малышева Вероника Николаевна",
+  },
+  {
+    name: "Экран из JSON",
+    instrument: "Pixso + GigaCode",
+    type: "Плагин",
+    task: "Собирает экран в Pixso из компонентов дизайн-системы по согласованному HTML-прототипу. Прототип переводится в JSON, плагин ставит компоненты библиотек и пишет в отчёте, что не встало.",
+    beforeText: "2 ч 30 мин на экран",
+    afterText: "10 мин на экран",
+    savingText: "2 ч 20 мин",
+    factorText: "15×",
+    status: "testing",
     video: "",
     author: "Малышева Вероника Николаевна",
   },
@@ -440,6 +463,12 @@ function formatBefore(practice: Practice) {
 
 function formatAfter(practice: Practice) {
   return practice.afterText ?? formatDuration(practice.afterSeconds);
+}
+
+function getVideoUrls(practice: Practice) {
+  return Array.isArray(practice.video)
+    ? practice.video
+    : practice.video ? [practice.video] : [];
 }
 
 function formatTimeNote(practice: Practice, side: "before" | "after") {
@@ -624,7 +653,7 @@ export default function App() {
       "Время AI на 1 чел.": [formatAfter(practice), formatTimeNote(practice, "after")].filter(Boolean).join(" "),
       Экономия: formatSaving(practice) ? `−${formatSaving(practice)}, в ${formatFactor(practice)} быстрее` : "—",
       Статус: statusLabels[practice.status],
-      Видео: practice.video,
+      Видео: getVideoUrls(practice).join("\n"),
       Автор: practice.author,
     }));
     const sheet = XLSX.utils.json_to_sheet(rows);
@@ -680,7 +709,7 @@ export default function App() {
       case "status":
         return <TableCell><Badge variant="dot" color={statusColors[practice.status]} className={`table-badge status-badge status-${practice.status}`}>{statusLabels[practice.status]}</Badge></TableCell>;
       case "video":
-        return <TableCell>{practice.video ? <a className="video-link" href={practice.video} target="_blank" rel="noreferrer" onClick={(event) => event.stopPropagation()}>Ссылка <ArrowUpRight size={13} aria-hidden="true" /></a> : <span className="missing-value">—</span>}</TableCell>;
+        return <TableCell>{getVideoUrls(practice).length ? <div className="video-links">{getVideoUrls(practice).map((url, index) => <a key={url} className="video-link" href={url} target="_blank" rel="noreferrer" onClick={(event) => event.stopPropagation()}>{getVideoUrls(practice).length > 1 ? `Ссылка ${index + 1}` : "Ссылка"} <ArrowUpRight size={13} aria-hidden="true" /></a>)}</div> : <span className="missing-value">—</span>}</TableCell>;
       case "author":
         return <TableCell className="author-cell">{practice.author}</TableCell>;
     }
@@ -906,7 +935,7 @@ export default function App() {
             <div className="dialog-bottomline">
               <div><span>Инструмент</span><strong>{selectedPractice.instrument || <span className="missing-value">Не указан</span>}</strong></div>
               <div><span>Автор (полное ФИО)</span><strong>{selectedPractice.author}</strong></div>
-              <div><span>Видео</span>{selectedPractice.video ? <a href={selectedPractice.video} target="_blank" rel="noreferrer">Открыть видео <ArrowUpRight size={13} /></a> : <strong className="missing-value">Не добавлено</strong>}</div>
+              <div><span>Видео</span>{getVideoUrls(selectedPractice).length ? <div className="dialog-videos">{getVideoUrls(selectedPractice).map((url, index) => <a key={url} href={url} target="_blank" rel="noreferrer">{getVideoUrls(selectedPractice).length > 1 ? `Открыть видео ${index + 1}` : "Открыть видео"} <ArrowUpRight size={13} /></a>)}</div> : <strong className="missing-value">Не добавлено</strong>}</div>
             </div>
           </DialogContent>
         )}
