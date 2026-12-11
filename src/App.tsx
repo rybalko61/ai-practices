@@ -43,6 +43,8 @@ type Practice = {
   afterText?: string;
   savingText?: string;
   factorText?: string;
+  savingDisplay?: string;
+  factorDisplay?: string;
   status: Status;
   video: string | string[];
   author: string;
@@ -64,9 +66,9 @@ const practices: Practice[] = [
   },
   {
     name: "Создание рабочих макетов",
-    instrument: "Claude + Pixso",
+    instrument: "Codex/Claude + Pixso",
     type: "Пайплайн",
-    task: "Как создавать и править рабочие макеты с помощью внешних инструментов",
+    task: "Через MCP Pixso иногда собирает проволочный макет, чтобы увидеть общую картину или подготовить ТЗ для прототипа. Макеты для разработки рисует вручную.",
     status: "testing",
     video: "https://sbervideo.sberbank.ru/watch/MnVpdl8kEbX9hPu6mD3",
     author: "Шевцова Анастасия Сергеевна",
@@ -105,14 +107,14 @@ const practices: Practice[] = [
     author: "Шевцова Анастасия Сергеевна",
   },
   {
-    name: "Исследования",
-    instrument: "GigaCode/Codex/Claude/и др.",
+    name: "Исследования и бенчмаркинг в HTML",
+    instrument: "Codex + GigaCode + MCP Pixso",
     type: "Пайплайн",
-    task: "Исследование рынка и UX-паттернов",
-    beforeText: "3–4 ч",
-    afterText: "30 мин",
-    savingText: "2 ч 30 мин – 3 ч 30 мин",
-    factorText: "6–8×",
+    task: "Собирает референсы через MCP, структурирует выводы в Pixso, проводит исследования и бенчмаркинг в HTML. С ИИ результат исследования получается детальнее.",
+    beforeText: "3+ ч на референсы; 3+ ч на бенчмаркинг",
+    afterText: "1 ч на референсы; 30 мин на бенчмаркинг",
+    savingDisplay: "2+ ч на референсах; 2 ч 30 мин на бенчмаркинге",
+    factorDisplay: "3+× на референсах; не менее 6× на бенчмаркинге",
     status: "inUse",
     video: "https://sbervideo.sberbank.ru/watch/MnVpdl8kEbX9hPu6mD3",
     author: "Шевцова Анастасия Сергеевна",
@@ -450,11 +452,23 @@ function formatSaving(practice: Practice) {
   return formatDuration(practice.beforeSeconds - practice.afterSeconds);
 }
 
+function formatSavingDisplay(practice: Practice) {
+  if (practice.savingDisplay) return practice.savingDisplay;
+  const saving = formatSaving(practice);
+  return saving ? `−${saving}` : null;
+}
+
 function formatFactor(practice: Practice) {
   if (practice.factorText) return practice.factorText;
   if (practice.beforeSeconds === undefined || practice.afterSeconds === undefined || practice.afterSeconds === 0) return null;
   return (practice.beforeSeconds / practice.afterSeconds)
     .toLocaleString("ru-RU", { maximumFractionDigits: 1 }) + "×";
+}
+
+function formatFactorDisplay(practice: Practice) {
+  if (practice.factorDisplay) return practice.factorDisplay;
+  const factor = formatFactor(practice);
+  return factor ? `в ${factor} быстрее` : null;
 }
 
 function formatBefore(practice: Practice) {
@@ -651,7 +665,7 @@ export default function App() {
       "Задача для AI": practice.task,
       "Время без AI на 1 чел.": [formatBefore(practice), formatTimeNote(practice, "before")].filter(Boolean).join(" "),
       "Время AI на 1 чел.": [formatAfter(practice), formatTimeNote(practice, "after")].filter(Boolean).join(" "),
-      Экономия: formatSaving(practice) ? `−${formatSaving(practice)}, в ${formatFactor(practice)} быстрее` : "—",
+      Экономия: [formatSavingDisplay(practice), formatFactorDisplay(practice)].filter(Boolean).join(", ") || "—",
       Статус: statusLabels[practice.status],
       Видео: getVideoUrls(practice).join("\n"),
       Автор: practice.author,
@@ -705,7 +719,7 @@ export default function App() {
       case "after":
         return <TableCell className="time-cell"><span className="duration">{formatAfter(practice)}</span>{formatTimeNote(practice, "after") && <span className="unit">{formatTimeNote(practice, "after")}</span>}</TableCell>;
       case "saving":
-        return <TableCell className="effect-cell"><span className={`duration${formatSaving(practice) ? "" : " missing-value"}`}>{formatSaving(practice) ? `−${formatSaving(practice)}` : "—"}</span>{formatFactor(practice) && <span className="unit">в {formatFactor(practice)} быстрее</span>}</TableCell>;
+        return <TableCell className="effect-cell"><span className={`duration${formatSavingDisplay(practice) ? "" : " missing-value"}`}>{formatSavingDisplay(practice) ?? "—"}</span>{formatFactorDisplay(practice) && <span className="unit">{formatFactorDisplay(practice)}</span>}</TableCell>;
       case "status":
         return <TableCell><Badge variant="dot" color={statusColors[practice.status]} className={`table-badge status-badge status-${practice.status}`}>{statusLabels[practice.status]}</Badge></TableCell>;
       case "video":
