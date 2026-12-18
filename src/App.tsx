@@ -50,6 +50,13 @@ type Practice = {
   author: string;
 };
 
+const siteUpdatedDate = import.meta.env.VITE_SITE_UPDATED_DATE || "2026-12-18";
+const siteUpdatedLabel = new Intl.DateTimeFormat("ru-RU", {
+  day: "numeric",
+  month: "long",
+  timeZone: "UTC",
+}).format(new Date(`${siteUpdatedDate}T12:00:00Z`));
+
 // Keep new cases at the end; the table and Excel export preserve this order.
 const practices: Practice[] = [
   {
@@ -65,11 +72,15 @@ const practices: Practice[] = [
     author: "Рыбалко Станислав Олегович",
   },
   {
-    name: "Создание рабочих макетов",
-    instrument: "Codex/Claude + Pixso",
+    name: "Создание макетов",
+    instrument: "Claude + Pixso",
     type: "Пайплайн",
     task: "Через MCP Pixso иногда собирает проволочный макет, чтобы увидеть общую картину или подготовить ТЗ для прототипа. Макеты для разработки рисует вручную.",
-    status: "testing",
+    beforeText: "~4 ч",
+    afterText: "~1 ч 30 мин (20 мин + шлифовка)",
+    savingText: "~2 ч 30 мин",
+    factorText: "2,7×",
+    status: "inUse",
     video: "https://sbervideo.sberbank.ru/watch/MnVpdl8kEbX9hPu6mD3",
     author: "Шевцова Анастасия Сергеевна",
   },
@@ -93,28 +104,35 @@ const practices: Practice[] = [
     instrument: "GigaCode (D2C Pixso)",
     type: "Пайплайн",
     task: "Ускоряет создание сценариев для тестирования",
-    status: "testing",
+    beforeText: "2+ ч на фичу",
+    afterText: "37 мин на фичу",
+    savingDisplay: "от 1 ч 23 мин",
+    status: "inUse",
     video: "https://sbervideo.sberbank.ru/watch/MnVpdl8kEbX9hPu6mD3",
     author: "Мартынова Елизавета Сергеевна",
   },
   {
-    name: "Подготовка к тестированиям с ИИ",
-    instrument: "GigaCode/Codex/Claude/и др.",
+    name: "Подготовка к тестированию",
+    instrument: "GigaCode / Codex / Claude",
     type: "Пайплайн",
     task: "Помогает подобрать гипотезы и вопросы для тестирования",
-    status: "testing",
+    beforeText: "~3 ч",
+    afterText: "~30 мин",
+    savingText: "~2 ч 30 мин",
+    factorText: "6×",
+    status: "inUse",
     video: "https://sbervideo.sberbank.ru/watch/MnVpdl8kEbX9hPu6mD3",
     author: "Шевцова Анастасия Сергеевна",
   },
   {
-    name: "Исследования и бенчмаркинг в HTML",
-    instrument: "Codex + GigaCode + MCP Pixso",
+    name: "Исследования",
+    instrument: "ChatGPT · GigaCode · Google ИИ-режим",
     type: "Пайплайн",
     task: "Собирает референсы через MCP, структурирует выводы в Pixso, проводит исследования и бенчмаркинг в HTML. С ИИ результат исследования получается детальнее.",
-    beforeText: "3+ ч на референсы; 3+ ч на бенчмаркинг",
-    afterText: "1 ч на референсы; 30 мин на бенчмаркинг",
-    savingDisplay: "2+ ч на референсах; 2 ч 30 мин на бенчмаркинге",
-    factorDisplay: "3+× на референсах; не менее 6× на бенчмаркинге",
+    beforeText: "5–8 ч",
+    afterText: "~30–40 мин (фон)",
+    savingText: "~4 ч 20 мин – 7 ч 30 мин",
+    factorText: "3–8×",
     status: "inUse",
     video: "https://sbervideo.sberbank.ru/watch/MnVpdl8kEbX9hPu6mD3",
     author: "Шевцова Анастасия Сергеевна",
@@ -734,7 +752,7 @@ export default function App() {
       <section className="catalog-heading">
         <div>
           <h1>Практики с AI</h1>
-          <p className="intro-copy">Приёмы и инструменты, которые ускоряют работу дизайнеров.</p>
+          <p className="intro-copy">Приёмы и инструменты, которые ускоряют работу дизайнеров. <time dateTime={siteUpdatedDate}>Обновлено {siteUpdatedLabel}</time></p>
         </div>
         <Button
           variant="secondary"

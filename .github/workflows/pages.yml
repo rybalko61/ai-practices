@@ -38,7 +38,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Build
-        run: pnpm build
+        run: VITE_SITE_UPDATED_DATE="$(TZ=Europe/Moscow date +%F)" pnpm build
       - name: Add presentation
         run: |
           mkdir -p dist/presentation
